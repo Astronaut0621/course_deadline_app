@@ -1,0 +1,28 @@
+export const TASK_ACTION_ERROR_CODES = [
+  "TASK_NOT_FOUND",
+  "TASK_ALREADY_EXISTS",
+  "STORAGE_WRITE_FAILED",
+  "VALIDATION_FAILED",
+  "UNKNOWN_ERROR",
+] as const;
+
+export type TaskActionErrorCode = (typeof TASK_ACTION_ERROR_CODES)[number];
+
+export const TASK_ACTION_ERROR_CODE = {
+  TASK_NOT_FOUND: "TASK_NOT_FOUND",
+  TASK_ALREADY_EXISTS: "TASK_ALREADY_EXISTS",
+  STORAGE_WRITE_FAILED: "STORAGE_WRITE_FAILED",
+  VALIDATION_FAILED: "VALIDATION_FAILED",
+  UNKNOWN_ERROR: "UNKNOWN_ERROR",
+} as const satisfies Record<TaskActionErrorCode, TaskActionErrorCode>;
+
+export const TASK_STORAGE_ERROR_CODES = ["STORAGE_NOT_READY", "TASK_NOT_FOUND", "TASK_ALREADY_EXISTS"] as const;
+
+export type TaskStorageErrorCode = (typeof TASK_STORAGE_ERROR_CODES)[number];
+
+export const TASK_STORAGE_ERROR_CODE = {
+  STORAGE_NOT_READY: "STORAGE_NOT_READY",
+  TASK_NOT_FOUND: "TASK_NOT_FOUND",
+  TASK_ALREADY_EXISTS: "TASK_ALREADY_EXISTS",
+} as const satisfies Record<TaskStorageErrorCode, TaskStorageErrorCode>;
+
